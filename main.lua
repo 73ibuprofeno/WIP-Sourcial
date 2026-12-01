@@ -1,11 +1,15 @@
-
 local usuario = nil
 local senha = nil
 
 local continuar = true
 
 while continuar do
-print("Bem-vindo ao Sourcial")
+print[[ ____                       _       _ 
+/ ___|  ___  _   _ _ __ ___(_) __ _| |
+\___ \ / _ \| | | | '__/ __| |/ _` | |
+ ___) | (_) | |_| | | | (__| | (_| | |
+|____/ \___/ \__,_|_|  \___|_|\__,_|_|
+                                      ]]
 print("  Sua rede social open-source!")
 print()
 print("[1] - Fazer login")
@@ -17,6 +21,7 @@ local escolhas_conta = io.read()
 
 if escolhas_conta == "1" then
     print()
+    os.execute("sleep 0.50")
     print("Bem vindo de volta!")
     print()
 
@@ -27,39 +32,39 @@ if escolhas_conta == "1" then
     local login_pass = io.read()
 
     if login_user == "" or login_pass == "" then
+        os.execute("sleep 0.75")
         print()
-        print("Campos não preenchidos.")
+        print("Informações não preenchidas.")
 
     elseif usuario == nil then
+        os.execute("sleep 0.75")
         print()
         print("Nenhuma conta cadastrada.")
 
     elseif login_user == usuario and login_pass == senha then
         continuar = false
 
+        os.execute("sleep 0.75")
         print()  
         print("Seja bem-vindo novamente ao Sourcial!")
         
+        os.execute("clear")
         dofile("home.lua")
         
     else
         print()
+        os.execute("sleep 0.75")
         print("Informações de login incorretas!")
         print()
     end
 
 elseif escolhas_conta == "2" then
+    os.execute("sleep 0.75")
     print()
     print("Para criar uma conta no Sourcial, é necessário completar as informações abaixo:")
     print()
     io.write("* Nome de usuário: ")
     local criar_user = io.read()
-
-    io.write("Email: ")
-    local criar_email = io.read()
-
-    io.write("Telefone: ")
-    local criar_telefone = io.read()
 
     io.write("* Senha: ")
     local criar_senha = io.read()
@@ -69,11 +74,13 @@ elseif escolhas_conta == "2" then
 
     if criar_user == "" or criar_senha == "" or confirmar_senha == "" then
         print()
-        print("Existem campos ainda não preenchidos.")
+        os.execute("sleep 0.75")
+        print("Informações não preenchidas.")
 
     elseif criar_senha ~= confirmar_senha then
         print()
-        print("As senhas não se coincidem, tente novamente")
+        os.execute("sleep 0.75")
+        print("As senhas não se coincidem, tente novamente.")
 
     else
         usuario = criar_user
@@ -82,13 +89,14 @@ elseif escolhas_conta == "2" then
         print()
         print("Tudo pronto!")
         os.execute("sleep 0.75")
-        print("Bem-vindo ao Sourcial")
+        print("Faça login com sua nova conta agora.")
+        print()
     end
 
 elseif escolhas_conta == "3" then
     continuar = false
     print()
-    print("Até mais!!")
+    print("Até mais!")
 
 else
     print()
